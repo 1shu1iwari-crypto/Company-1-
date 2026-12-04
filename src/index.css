@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* DentaCare Clinic Design System — Clean Teal & Deep Navy Dental Theme */
+
+@layer base {
+  :root {
+    --background: 205 33% 98%;
+    --foreground: 215 28% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 28% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 28% 15%;
+
+    /* Deep dental navy */
+    --primary: 213 56% 24%;
+    --primary-foreground: 210 40% 98%;
+
+    /* Fresh dental teal */
+    --secondary: 178 58% 36%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 205 20% 94%;
+    --muted-foreground: 215 16% 45%;
+
+    --accent: 178 45% 93%;
+    --accent-foreground: 178 58% 26%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 22% 88%;
+    --input: 210 22% 88%;
+    --ring: 178 58% 36%;
+
+    --radius: 0.625rem;
+
+    --success: 152 60% 38%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --emergency: 0 72% 51%;
+    --emergency-foreground: 0 0% 100%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(213 56% 24%) 0%, hsl(178 58% 36%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(213 58% 20%) 0%, hsl(196 55% 27%) 55%, hsl(178 58% 32%) 100%);
+    --shadow-card: 0 4px 20px -2px hsl(213 28% 15% / 0.08);
+    --shadow-hover: 0 10px 28px -4px hsl(213 28% 15% / 0.14);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 215 28% 15%;
+    --sidebar-primary: 213 56% 24%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 205 20% 94%;
+    --sidebar-accent-foreground: 213 56% 24%;
+    --sidebar-border: 210 22% 88%;
+    --sidebar-ring: 178 58% 36%;
+  }
+
+  .dark {
+    --background: 220 30% 8%;
+    --foreground: 210 40% 98%;
+    --card: 220 28% 12%;
+    --card-foreground: 210 40% 98%;
+    --popover: 220 28% 12%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 178 58% 52%;
+    --primary-foreground: 220 30% 8%;
+    --secondary: 210 60% 58%;
+    --secondary-foreground: 220 30% 8%;
+    --muted: 220 24% 18%;
+    --muted-foreground: 215 16% 65%;
+    --accent: 178 40% 18%;
+    --accent-foreground: 178 58% 72%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 24% 20%;
+    --input: 220 24% 20%;
+    --ring: 178 58% 52%;
+    --success: 152 55% 44%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 85% 55%;
+    --warning-foreground: 0 0% 100%;
+    --emergency: 0 65% 55%;
+    --emergency-foreground: 0 0% 100%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .card-feature {
+    @apply bg-card rounded-xl p-6 border border-border
+           shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)]
+           transition-all duration-300;
+  }
+}
+
+@media print {
+  @page {
+    margin: 15mm;
+    size: A4;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print\:hidden,
+  button,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+}
